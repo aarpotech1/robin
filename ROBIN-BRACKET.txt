@@ -1,0 +1,59 @@
+ROBIN — THE BRACKET SPEC
+AARPOTECH. The bracket is the product form.
+
+WHAT IT IS
+  A universal add-on bracket that mounts Robin's speaker module
+  to an EXISTING hover platform — ducted quad / cinewhoop class
+  first, other rotor carriers by class. We do not build the
+  craft. The bracket + speaker + hover program is the AARPOTECH
+  piece; the platform is the carrier it rides.
+
+DESIGN RULES
+  1. CENTERED AND LOW. The module hangs under the carrier's
+     center of gravity, as low as the ducts allow, so the
+     carrier's balance is its own balance. A bracket that moves
+     the CG is a bracket that fights the flight controller;
+     Robin never fights the carrier.
+  2. TWO ATTACH ROADS, ONE PATTERN.
+     - Strap road: two silicone-lined straps around the body or
+       battery bay, the universal fit — any smooth-bodied quad.
+     - Quick-mount road: a rail plate that locks to the
+       carrier's accessory shoe / landing-gear rails where the
+       carrier offers one (the DJI/CZI pattern: their speakers
+       thumb-screw to a top port; Robin's rail does the same
+       job from below, where the sound wants to be).
+  3. VIBRATION ISOLATION. Four soft grommets between bracket
+     and module. Fan buzz is the enemy of music; the grommets
+     are the treaty.
+  4. THE FAMILY PLUG. One 6-contact connector: +POWER, GROUND,
+     +DATA, -DATA, ID, SHIELD — keyed, cannot seat backwards.
+     The ID contact is the security (from v1, unchanged): the
+     carrier/dock reads the module's ID before power flows.
+     A stranger module gets no power and no door.
+  5. BREAKAWAY BEFORE BREAKAGE. The strap road is sized to let
+     go before the carrier's body does in a hard arrival — the
+     bracket is the cheapest part in the stack on purpose.
+     That way nothing gets broken — the bracket takes the day.
+
+CLASSES (one pattern, three sizes)
+  S — carriers 200–400 g (3" whoops, Avata class)
+      bracket 25 g class, VOICE module only
+  M — carriers 400 g–1.5 kg (3.5–5" ducted, Mavic class)
+      bracket 40 g class, VOICE or MUSIC module
+  L — carriers 1.5–3.5 kg (enterprise mids, M30 class)
+      bracket 70 g class, MUSIC module
+
+MATERIALS (prototype road)
+  PETG printed body (the free-shelf pattern: duct and bracket
+  files in this class print in PETG on a desktop printer,
+  ~$5 of filament), carbon plate spine on M/L, silicone strap
+  stock, TPU grommets. No exotic materials; a bracket is a
+  honest piece of plastic and strap that does one job well.
+
+WHAT THE BRACKET IS NOT
+  Not a gimbal (the sound does not need aiming at party
+  distance; the module's driver fires down-and-out in a wide
+  cone). Not a power source (she draws the carrier's rail
+  through the plug, governed, under 3% of the pack in VOICE
+  class). Not a flight part (remove her and the carrier is
+  exactly itself again — the add-on promise).

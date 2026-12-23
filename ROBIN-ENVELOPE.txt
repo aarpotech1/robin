@@ -1,0 +1,49 @@
+ROBIN — THE FLIGHT ENVELOPE SPEC
+AARPOTECH. Hard numbers, set by the Captain, 2026-12-23.
+These are law in the program (robin_hover.py), not settings.
+
+ALTITUDE
+  Nominal hover            5 ft off the ground
+  Operating band           5 to 8 ft — she works inside it
+  Hard ceiling             8 ft — the program will not
+                           command above it, ever
+
+THE PATTERN
+  Shape                    a tight circle, flown slowly
+  Area                     about 2 ft across (1 ft radius)
+  Lap time                 30 seconds, one slow lap
+  Center                   6 ft out from the pod, so the
+                           circle hangs over the party,
+                           not over the dock
+  Music                    PLAYING while she flies the pattern
+
+THE FAILSAFE IS THE DESIGN
+  Low battery (25%)        stop the music, return to the pod,
+                           land on it, charge
+  Critical battery (12%)   return NOW, no detours
+  Lost hold                if she cannot keep her five feet or
+                           her circle (position or altitude
+                           error over 3 ft, sustained 2 s):
+                           return to the pod, land, charge
+  Lost signal from home    return to the pod while she can
+  (over 3 s)               still navigate
+  Lost navigation          descend straight down, slow, where
+                           she is — a landing she chooses.
+                           She never wanders off to fail
+                           somewhere else.
+
+THE CAPTAIN'S REASON, IN HIS WORDS:
+  "That way nothing gets broken."
+
+Safety by envelope — small area, low altitude, auto-land —
+is Robin's headline virtue, not a footnote. Five feet up and
+two feet wide, the worst day she can have is a short fall onto
+grass with guarded props — and her program is built so she
+never even has that day: the moment the envelope can't be
+held, she is already on her way home to the pod.
+
+PROOF: bench simulation, simulation-log.txt in this package —
+takeoff, hold at 5 ft, tight circle (max radius 0.97 ft),
+low-battery return, docked at (0.04, -0.04) ft, charging;
+plus the navigation-loss proof: descended in place, landed,
+disarmed. Labeled simulation, honestly. Not flight.

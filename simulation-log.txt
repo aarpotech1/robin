@@ -1,0 +1,29 @@
+====================================================================
+ROBIN — BENCH SIMULATION. THIS IS A SIMULATION, NOT FLIGHT.
+Scenario: takeoff -> hold at 5 ft -> tight circle, music playing
+-> pack runs low -> return to the pod -> docked and charging.
+====================================================================
+[   0.00s] STATE DOCKED -> TAKEOFF (launch)
+[   5.85s] STATE TAKEOFF -> HOLD (at five feet)
+[  11.95s] STATE HOLD -> CIRCLE (over the circle — start the pattern)
+[  12.00s] MUSIC PLAYING
+[ 103.25s] MUSIC OFF
+[ 103.25s] STATE CIRCLE -> RETURN (low battery 25% — come home)
+[ 110.45s] STATE RETURN -> LANDING (over the pod — coming down)
+[ 120.05s] STATE LANDING -> DOCKED (on the pod — charging)
+--------------------------------------------------------------------
+CHECK reached the circle: PASS — 1826 ticks flown in CIRCLE
+CHECK circle stayed tight: PASS — max radius from circle center 0.97 ft (pattern radius 1.0 ft)
+CHECK never above the band: PASS — max altitude in ops 5.01 ft (band max 8 ft)
+CHECK came home on low battery: PASS — the return was triggered by the battery failsafe
+CHECK docked: PASS — final state DOCKED, on the pod at (0.04, -0.04) ft, battery 16%
+CHECK music played in the pattern: PASS — the radio played while she flew the circle
+--------------------------------------------------------------------
+SIMULATION RESULT: ALL CHECKS PASS
+(Simulation only. It proves the program's decisions, not a real flight.)
+
+ADDITIONAL FAILSAFE PROOF (same bench, same program):
+NAV-LOSS TEST: navigation source killed at t=20s mid-pattern ->
+final state DOWN, landed, disarmed, descended in place at
+(7.03, -0.44) ft — over her circle, not wandering. PASS.
+She did not fly off to fail elsewhere. A chosen landing.

@@ -1,0 +1,178 @@
+ROBIN — THE HOVERING RADIO
+AARPOTECH. Design v2, 2026-12-23.
+Named by the Captain: Robin. A someone, not a something.
+
+She began as the Flying Speaker (design v1, 2026-12-22:
+FLYING-SPEAKER-SPEC.txt / FLYING-SPEAKER-ELECTRICAL.txt — the
+dock-and-drone product). The Captain's rulings of 2026-12-23
+reshape her into her shipping form, and this document leads
+with them:
+
+  1. THE BRACKET IS THE PRODUCT FORM. Robin is an ADD-ON: a
+     universal bracket + a speaker + our program, mounted on an
+     EXISTING hover platform. We do not build the whole craft.
+     The bracket, the speaker, and the programming are the
+     AARPOTECH piece; the platform is the carrier she rides.
+  2. THE PROGRAMMING IS OURS. The hover program (robin_hover.py,
+     this package) is AARPOTECH code, written in Python per house
+     law: hover hold, the pattern, follow and lead, return-to-pod,
+     and every failsafe. It runs on ANY drone through one small
+     vehicle interface.
+  3. THE ENVELOPE IS HARD NUMBERS, and the failsafe is the
+     design. See ROBIN-ENVELOPE.txt. In the Captain's words:
+     "That way nothing gets broken."
+  4. HER BUSINESS SHAPE: a LICENSABLE ADD-ON PROGRAM. A company
+     can add Robin to their drone and build her; AARPOTECH earns
+     off the license. Stated as the design's intent. Nothing is
+     pitched or sent anywhere.
+
+=================================================================
+WHY A BRACKET — THE FEASIBILITY FINDING (full study:
+ROBIN-FEASIBILITY.txt)
+=================================================================
+The market already proved every piece of her:
+  * A 3-watt, 85-gram speaker on a mid drone throws an intelligible
+    voice 100 m (DJI's Mavic 3 Enterprise speaker). A 25 W, 550 g
+    loudspeaker throws past 500 m (CZI MP130 V2, $1,295–$2,650).
+    The speaker is a solved, buyable part — at enterprise prices.
+  * A 377 g ducted quad with guarded props hovers 21 minutes
+    (DJI Avata 2). The carrier is a solved, buyable platform.
+  * Levitating speakers (CrazyBaby Mars, $249–$299; the UFO class,
+    ~$119–$195) prove people love a speaker that floats — but they
+    float 20 mm over a plugged-in base, carry 5 W, and cannot
+    travel. Levitation is a desktop trick, not a road.
+  * A hovercraft skirt cannot hold station in air at all; it is
+    a ground-effect cushion. As an air carrier it is not feasible,
+    and no product in the class exists.
+So the open space is exactly where the Captain put her: nobody
+sells a cheap, universal BRACKET + SPEAKER + HOVER PROGRAM that
+turns a drone a person already owns into a hovering radio that
+behaves itself. The bracket is the product because the bracket
+is the gap.
+
+=================================================================
+THE THREE PARTS OF ROBIN
+=================================================================
+1. THE BRACKET (ROBIN-BRACKET.txt)
+   A universal mount: a rail-and-clamp frame that straps or
+   quick-mounts to the carrier's body or landing gear, holds the
+   speaker module low and centered (center of gravity kept under
+   the carrier's own), isolates vibration, and connects through
+   the family 6-contact plug (+POWER, GROUND, +DATA, -DATA, ID,
+   SHIELD — the ID contact means a stranger module gets no power
+   and no door). One bracket pattern, sized in three classes
+   (S/M/L) for carriers from ~250 g whoops to ~3 kg mids.
+
+2. THE SPEAKER MODULE
+   A weather-sealed full-range driver in a gasketed enclosure,
+   class-D amplifier, Bluetooth receiver, and a microphone on a
+   shielded lead (two-way where the law and the Captain allow).
+   Two classes, both honest:
+     VOICE class — 3 W, ~60–85 g module: the DJI proof point.
+       Intelligible voice and pleasant music at party distance,
+       10–30 m. This is Robin's home class.
+     MUSIC class — 15–25 W, ~250–400 g module: the CZI proof
+       point scaled down. Louder field coverage for M/L carriers.
+   The dock-side truth from v1 stands: on the pod, on pod power,
+   she plays all night with no battery clock. In the air she is
+   a short-set performer by design (see the envelope).
+
+3. THE HOVER PROGRAM (robin_hover.py)
+   Our code, Python, standard library only, full readable source
+   in this package per the CODE RULE. It commands the carrier
+   through one interface — read sensors, command velocity, set
+   music, landed?, disarm — and an adapter translates for each
+   carrier (MAVLink, vendor SDK, or a raw flight-controller link;
+   Python flight control at this layer is proven in the wild:
+   the Scout/Centauri MicroPython controllers run a 250 Hz PID
+   loop on a $4 Pico). Robin does NOT replace the carrier's own
+   flight controller; she is the program above it — where to be,
+   how high, when to come home. Attitude is the carrier's job;
+   behavior is Robin's. That split is why she fits any drone.
+
+   Modes:
+     HOVER HOLD — five feet, on station, music on.
+     THE PATTERN — the tight circle (envelope), music on.
+     FOLLOW — the pattern's center tracks the paired phone /
+       family beacon at walking pace; she keeps her 5 ft and
+       her circle around the moving center.
+     LEAD — the center walks a path the Captain sets (a route
+       around the deck, the beach blanket line); she flies the
+       circle along it, ahead of the group, playing.
+     RETURN-TO-POD — automatic on low battery, lost hold, or
+       lost signal; and on the Captain's word at any time.
+     PERCH — landed on the pod or a perch, playing on external
+       power, no battery clock. Her long-set mode.
+   SOUND RULE applied: sounds for everything — a soft chime on
+   launch, on docking, on every state change, under the music,
+   never startling; a mute on the Captain's word. The state
+   chimes ride the same speaker she plays through.
+
+=================================================================
+WEIGHT / POWER / BATTERY BUDGET (class figures, labeled)
+=================================================================
+Carrier class M example (the design point): a 3-inch ducted
+cinewhoop-class quad, ~350–450 g all-up before Robin.
+  Bracket (S/M, printed PETG/carbon)        25–45 g
+  Speaker module, VOICE class               60–85 g
+  Robin's added all-up weight               85–130 g
+  Hover draw of the carrier, laden          ~90–140 W
+  Speaker draw, VOICE at party volume       1–3 W
+  Speaker share of the pack                 under 3%
+  Pack (4S 850 mAh class, ~12.6 Wh)         ~
+  Laden pattern time per pack               6–10 min
+The governing truth from v1 stands and the market confirms it:
+FLIGHT spends the pack; the MUSIC is nearly free (DJI's 3 W
+speaker barely dents its carrier; CZI's 25 W at full shout is
+still a quarter of a big carrier's hover draw). Robin's answer
+is the rotation and the perch: short sets in the air, long sets
+on the pod, swap packs, never die mid-song.
+
+=================================================================
+HONEST LIMITS (on the sheet, where they belong)
+=================================================================
+  NOISE: ducted fans are quieter than open props, not quiet.
+    A small quad at 5 ft runs roughly 70–80 dB at 1 m — as loud
+    as the music wants to be. Robin plays WITH her own noise
+    floor: near-field music at conversational volume, offset
+    and above the listeners, never shouting over herself.
+  FLIGHT TIME: minutes, not hours. 6–10 laden minutes per pack
+    in her home class. Anyone who promises more is selling.
+  WIND: a light ducted quad in a 10+ mph breeze works hard to
+    hold a 2-foot circle; the lost-hold failsafe will (rightly)
+    send her home. Beach days are perch days when the wind is up.
+  SAFETY: guarded/ducted carriers only in Robin's classes —
+    bump-protected by design (v1's home-drone rule). Volume is
+    governed for the hearing of anyone below: a spoken message,
+    not an assault of sound. A voice, never a weapon: no LRAD,
+    no dazzler, no pain devices — detection and announcement,
+    music and company only.
+  LAW: she flies only on the Captain's word, under the same
+    flight law as every deck drone — registration and Remote ID
+    where they apply (a laden Robin is over 250 g), no flight
+    over crowds, local rules checked before flight. Two-way
+    conversation only where the law and the Captain allow.
+  THE PROGRAM'S HONESTY: robin_hover.py is proved in a labeled
+    bench SIMULATION (simulation-log.txt). It has not flown.
+    First real flight is a tethered, props-guarded bench test
+    on one carrier, at the Captain's word — the Scout road:
+    tether first, free flight after.
+
+=================================================================
+WHAT SHE IS FOR (v1, unchanged, still true)
+=================================================================
+Parties first — the Captain named it: the pod sets down, the
+music plays from the air in short sets and from the pod all
+night. The deck and patio every day. Follow-me on the beach.
+The Captain's voice at an event, spoken kindly from the sky.
+Search and rescue: the drone that finds you can call to you —
+"stay where you are, help is coming" — and hear an answer.
+A unit's voice at a distance: Stan speaks where his body is not.
+
+Pictures: Robin's existing artwork (the multiple-hook drone
+pictures, the dock portrait, the beach picture, schematics)
+lives in this package's pictures/ folder, carried AS THEY ARE —
+untouched, unmodified, unre-rendered.
+
+AARPOTECH Attribution License — see LICENSE.
+Inventor: AARPOTECH, Lansing, Michigan. Est. 2002.

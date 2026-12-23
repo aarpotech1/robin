@@ -1,0 +1,84 @@
+ROBIN — PROTOTYPE BILL OF MATERIALS
+AARPOTECH. LOOK-ONLY. House no-purchase line: NOTHING IS
+BOUGHT by this document. Totals are shown first, per house
+law; any purchase waits on the Captain's go-ahead.
+Prices read from public listings, 2026-12-23 (sources named).
+Two prototype roads: (A) Robin as an ADD-ON on a carrier the
+bench already flies or buys complete; (B) Robin on a bench-
+built carrier. Road A is the design's road — the bracket is
+the product — so A is priced first and priced lean.
+
+=================================================================
+ROAD A — ROBIN THE ADD-ON (one unit: bracket + module + pod)
+=================================================================
+THE BRACKET
+  PETG filament, ~200 g of a 1 kg spool      $4–6 of a $18–25 spool
+  Carbon plate offcut, M-class spine         $8–15
+  Silicone strap stock + buckles             $5–9
+  TPU grommet stock / printed                $2–4
+  6-contact keyed connectors (family plug),
+    pack of 10                               $6–10
+  Bracket subtotal                           ~$25–44
+
+THE SPEAKER MODULE (VOICE class, the design point)
+  Full-range driver 2–3", neodymium, 4 ohm,
+    5–10 W class (parts shelves)             $8–20
+  Class-D amp board, 5–15 W mono
+    (PAM8403/PAM8610 class boards)           $4–9
+  Bluetooth audio receiver board (5.0)       $5–10
+  MEMS microphone module (two-way)           $3–7
+  Enclosure: printed PETG + gasket stock     $4–8
+  Module subtotal                            ~$24–54
+
+THE POD (docking station, one)
+  Charge board: 4S smart balance charger
+    module / ISDT-class mini charger         $18–35
+  Pod base: printed + plywood/foam core      $8–15
+  Buffer pack (optional, 4S 5000 mAh LiPo)   $35–55
+  Pod subtotal (no buffer pack)              ~$26–50
+
+THE PROGRAM'S HARDWARE (the brain she thinks with)
+  Companion board on the module: Raspberry
+    Pi Pico 2 W class (MicroPython road)     $6–8
+  Downward ranger (ToF, VL53L1X class)       $6–12
+  Optical-flow sensor (PMW3901 class)        $12–20
+  Brain subtotal                             ~$24–40
+
+ROAD A TOTAL (one Robin add-on + pod,
+  carrier NOT included — she rides yours)    ~$99–188
+
+THE CARRIER, IF THE BENCH BUYS ONE (for reference only)
+  DJI Avata 2 (aircraft in combo)            $849–999
+  — or the DIY road below.
+
+=================================================================
+ROAD B — BENCH-BUILT CARRIER (3" ducted cinewhoop class)
+=================================================================
+Priced from FPVBuilder's Dec 2026 lists (fpvbuilder.io):
+  Ducted frame kit (AxisFlying CineON C30
+    V2 / GEPRC class)                        $40–55
+  FC + ESC AIO stack (iFlight BLITZ Whoop
+    F411 / HGLRC Specter class)              $51–88
+  Motors x4 (1408 class)                     ~$64
+  Props, ducts spares, straps, misc          $20–35
+  4S packs x3 (850 mAh class)                $45–75
+  Radio receiver (ELRS class)                $12–20
+  Carrier subtotal                           ~$232–337
+  (Radio transmitter and charger are bench
+   furniture, one-time, not per-unit:
+   $50–90 + $25–45.)
+
+ROAD A + ROAD B, first flying prototype,
+  all-in, look-only total                    ~$331–525
+
+=================================================================
+WHAT IS NOT IN THIS BOM, ON PURPOSE
+=================================================================
+No finished enterprise speaker (CZI/DJI) is listed as a part:
+Robin exists so a builder does not have to pay $186–$2,650
+for the speaker half. No gimbal (the design does not need
+one). No camera (Robin is a radio, not a camera platform;
+the carrier's own camera, if any, is the carrier's business).
+
+NOTHING BOUGHT. Totals shown. The Captain's word moves money,
+not a document.
