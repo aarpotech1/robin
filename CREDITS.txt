@@ -1,0 +1,27 @@
+CREDITS — ROBIN — THE FLYING SPEAKER
+Every person and project whose work helped build her, named with
+what they gave and under what license. Nobody's work rides in her
+unnamed. (The Captain's acknowledgment law, Dec 23, 2026.)
+
+UPDATE +0.1 — NOTES & CREDITS UPDATE, December 23, 2026: her papers record this as the +0.1 Notes & Credits Update (no version number stood on her papers to bump).
+
+THE MAKERS
+  Captain Rick of AARPOTECH — design, direction, and the word on
+  every build. Sunny at the desk — build and papers. AARPOTECH's own
+  code rides under the license in this folder.
+
+HER PAPERS ARE HER CREDITS' RECORD
+  Her design, feasibility, envelope, and bracket papers and her bill
+  of materials ride aboard (ROBIN-DESIGN.txt, ROBIN-FEASIBILITY.txt,
+  ROBIN-ENVELOPE.txt, ROBIN-BRACKET.txt, ROBIN-BOM.txt) — every part
+  in the BOM is named with its maker and its listing source, and
+  nothing in it was bought: the BOM is look-only, per house law.
+  Her drivers are held BY LINK in the Fleet Driver Link Library
+  (DRIVER-LINKS.txt), each under its own license.
+
+LANGUAGES & PLATFORMS — THANKED BY NAME
+  Python — the Python Software Foundation and the Python community
+  (python.org). Her core is written in Python.
+
+THE HOUSE'S OWN WORK
+  A flying speaker designed end-to-end on paper — bracket, module, and pod — with her hover simulation run and logged aboard (simulation-log.txt).

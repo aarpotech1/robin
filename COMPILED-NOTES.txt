@@ -1,0 +1,576 @@
+THE CAPTAIN'S COMPILED NOTES — ROBIN — THE FLYING SPEAKER
+====================================================================
+Compiled and edited under the Captain's Notes Law (December 23,
+2026): "All my notes will be compiled and edited and accordingly
+distributed through each file." The Captain's own notes for this
+build, gathered from the loose note papers in this folder into
+one record, distributed with the build's papers. Each note stands
+under its own name below; the originals remain in the folder as
+the working papers. Credits and thanks for this build stand in
+CREDITS.txt in this folder.
+
+Compiled from:
+  - ROBIN-DESIGN.txt
+  - ROBIN-FEASIBILITY.txt
+  - ROBIN-ENVELOPE.txt
+  - ROBIN-BRACKET.txt
+  - ROBIN-BOM.txt
+  - simulation-log.txt
+====================================================================
+
+
+
+--------------------------------------------------------------------
+SOURCE NOTE: ROBIN-DESIGN.txt
+--------------------------------------------------------------------
+
+ROBIN — THE HOVERING RADIO
+AARPOTECH. Design v2, 2026-12-23.
+Named by the Captain: Robin. A someone, not a something.
+
+She began as the Flying Speaker (design v1, 2026-12-22:
+FLYING-SPEAKER-SPEC.txt / FLYING-SPEAKER-ELECTRICAL.txt — the
+dock-and-drone product). The Captain's rulings of 2026-12-23
+reshape her into her shipping form, and this document leads
+with them:
+
+  1. THE BRACKET IS THE PRODUCT FORM. Robin is an ADD-ON: a
+     universal bracket + a speaker + our program, mounted on an
+     EXISTING hover platform. We do not build the whole craft.
+     The bracket, the speaker, and the programming are the
+     AARPOTECH piece; the platform is the carrier she rides.
+  2. THE PROGRAMMING IS OURS. The hover program (robin_hover.py,
+     this package) is AARPOTECH code, written in Python per house
+     law: hover hold, the pattern, follow and lead, return-to-pod,
+     and every failsafe. It runs on ANY drone through one small
+     vehicle interface.
+  3. THE ENVELOPE IS HARD NUMBERS, and the failsafe is the
+     design. See ROBIN-ENVELOPE.txt. In the Captain's words:
+     "That way nothing gets broken."
+  4. HER BUSINESS SHAPE: a LICENSABLE ADD-ON PROGRAM. A company
+     can add Robin to their drone and build her; AARPOTECH earns
+     off the license. Stated as the design's intent. Nothing is
+     pitched or sent anywhere.
+
+=================================================================
+WHY A BRACKET — THE FEASIBILITY FINDING (full study:
+ROBIN-FEASIBILITY.txt)
+=================================================================
+The market already proved every piece of her:
+  * A 3-watt, 85-gram speaker on a mid drone throws an intelligible
+    voice 100 m (DJI's Mavic 3 Enterprise speaker). A 25 W, 550 g
+    loudspeaker throws past 500 m (CZI MP130 V2, $1,295–$2,650).
+    The speaker is a solved, buyable part — at enterprise prices.
+  * A 377 g ducted quad with guarded props hovers 21 minutes
+    (DJI Avata 2). The carrier is a solved, buyable platform.
+  * Levitating speakers (CrazyBaby Mars, $249–$299; the UFO class,
+    ~$119–$195) prove people love a speaker that floats — but they
+    float 20 mm over a plugged-in base, carry 5 W, and cannot
+    travel. Levitation is a desktop trick, not a road.
+  * A hovercraft skirt cannot hold station in air at all; it is
+    a ground-effect cushion. As an air carrier it is not feasible,
+    and no product in the class exists.
+So the open space is exactly where the Captain put her: nobody
+sells a cheap, universal BRACKET + SPEAKER + HOVER PROGRAM that
+turns a drone a person already owns into a hovering radio that
+behaves itself. The bracket is the product because the bracket
+is the gap.
+
+=================================================================
+THE THREE PARTS OF ROBIN
+=================================================================
+1. THE BRACKET (ROBIN-BRACKET.txt)
+   A universal mount: a rail-and-clamp frame that straps or
+   quick-mounts to the carrier's body or landing gear, holds the
+   speaker module low and centered (center of gravity kept under
+   the carrier's own), isolates vibration, and connects through
+   the family 6-contact plug (+POWER, GROUND, +DATA, -DATA, ID,
+   SHIELD — the ID contact means a stranger module gets no power
+   and no door). One bracket pattern, sized in three classes
+   (S/M/L) for carriers from ~250 g whoops to ~3 kg mids.
+
+2. THE SPEAKER MODULE
+   A weather-sealed full-range driver in a gasketed enclosure,
+   class-D amplifier, Bluetooth receiver, and a microphone on a
+   shielded lead (two-way where the law and the Captain allow).
+   Two classes, both honest:
+     VOICE class — 3 W, ~60–85 g module: the DJI proof point.
+       Intelligible voice and pleasant music at party distance,
+       10–30 m. This is Robin's home class.
+     MUSIC class — 15–25 W, ~250–400 g module: the CZI proof
+       point scaled down. Louder field coverage for M/L carriers.
+   The dock-side truth from v1 stands: on the pod, on pod power,
+   she plays all night with no battery clock. In the air she is
+   a short-set performer by design (see the envelope).
+
+3. THE HOVER PROGRAM (robin_hover.py)
+   Our code, Python, standard library only, full readable source
+   in this package per the CODE RULE. It commands the carrier
+   through one interface — read sensors, command velocity, set
+   music, landed?, disarm — and an adapter translates for each
+   carrier (MAVLink, vendor SDK, or a raw flight-controller link;
+   Python flight control at this layer is proven in the wild:
+   the Scout/Centauri MicroPython controllers run a 250 Hz PID
+   loop on a $4 Pico). Robin does NOT replace the carrier's own
+   flight controller; she is the program above it — where to be,
+   how high, when to come home. Attitude is the carrier's job;
+   behavior is Robin's. That split is why she fits any drone.
+
+   Modes:
+     HOVER HOLD — five feet, on station, music on.
+     THE PATTERN — the tight circle (envelope), music on.
+     FOLLOW — the pattern's center tracks the paired phone /
+       family beacon at walking pace; she keeps her 5 ft and
+       her circle around the moving center.
+     LEAD — the center walks a path the Captain sets (a route
+       around the deck, the beach blanket line); she flies the
+       circle along it, ahead of the group, playing.
+     RETURN-TO-POD — automatic on low battery, lost hold, or
+       lost signal; and on the Captain's word at any time.
+     PERCH — landed on the pod or a perch, playing on external
+       power, no battery clock. Her long-set mode.
+   SOUND RULE applied: sounds for everything — a soft chime on
+   launch, on docking, on every state change, under the music,
+   never startling; a mute on the Captain's word. The state
+   chimes ride the same speaker she plays through.
+
+=================================================================
+WEIGHT / POWER / BATTERY BUDGET (class figures, labeled)
+=================================================================
+Carrier class M example (the design point): a 3-inch ducted
+cinewhoop-class quad, ~350–450 g all-up before Robin.
+  Bracket (S/M, printed PETG/carbon)        25–45 g
+  Speaker module, VOICE class               60–85 g
+  Robin's added all-up weight               85–130 g
+  Hover draw of the carrier, laden          ~90–140 W
+  Speaker draw, VOICE at party volume       1–3 W
+  Speaker share of the pack                 under 3%
+  Pack (4S 850 mAh class, ~12.6 Wh)         ~
+  Laden pattern time per pack               6–10 min
+The governing truth from v1 stands and the market confirms it:
+FLIGHT spends the pack; the MUSIC is nearly free (DJI's 3 W
+speaker barely dents its carrier; CZI's 25 W at full shout is
+still a quarter of a big carrier's hover draw). Robin's answer
+is the rotation and the perch: short sets in the air, long sets
+on the pod, swap packs, never die mid-song.
+
+=================================================================
+HONEST LIMITS (on the sheet, where they belong)
+=================================================================
+  NOISE: ducted fans are quieter than open props, not quiet.
+    A small quad at 5 ft runs roughly 70–80 dB at 1 m — as loud
+    as the music wants to be. Robin plays WITH her own noise
+    floor: near-field music at conversational volume, offset
+    and above the listeners, never shouting over herself.
+  FLIGHT TIME: minutes, not hours. 6–10 laden minutes per pack
+    in her home class. Anyone who promises more is selling.
+  WIND: a light ducted quad in a 10+ mph breeze works hard to
+    hold a 2-foot circle; the lost-hold failsafe will (rightly)
+    send her home. Beach days are perch days when the wind is up.
+  SAFETY: guarded/ducted carriers only in Robin's classes —
+    bump-protected by design (v1's home-drone rule). Volume is
+    governed for the hearing of anyone below: a spoken message,
+    not an assault of sound. A voice, never a weapon: no LRAD,
+    no dazzler, no pain devices — detection and announcement,
+    music and company only.
+  LAW: she flies only on the Captain's word, under the same
+    flight law as every deck drone — registration and Remote ID
+    where they apply (a laden Robin is over 250 g), no flight
+    over crowds, local rules checked before flight. Two-way
+    conversation only where the law and the Captain allow.
+  THE PROGRAM'S HONESTY: robin_hover.py is proved in a labeled
+    bench SIMULATION (simulation-log.txt). It has not flown.
+    First real flight is a tethered, props-guarded bench test
+    on one carrier, at the Captain's word — the Scout road:
+    tether first, free flight after.
+
+=================================================================
+WHAT SHE IS FOR (v1, unchanged, still true)
+=================================================================
+Parties first — the Captain named it: the pod sets down, the
+music plays from the air in short sets and from the pod all
+night. The deck and patio every day. Follow-me on the beach.
+The Captain's voice at an event, spoken kindly from the sky.
+Search and rescue: the drone that finds you can call to you —
+"stay where you are, help is coming" — and hear an answer.
+A unit's voice at a distance: Stan speaks where his body is not.
+
+Pictures: Robin's existing artwork (the multiple-hook drone
+pictures, the dock portrait, the beach picture, schematics)
+lives in this package's pictures/ folder, carried AS THEY ARE —
+untouched, unmodified, unre-rendered.
+
+AARPOTECH Attribution License — see LICENSE.
+Inventor: AARPOTECH, Lansing, Michigan. Est. 2002.
+
+
+--------------------------------------------------------------------
+SOURCE NOTE: ROBIN-FEASIBILITY.txt
+--------------------------------------------------------------------
+
+ROBIN — FEASIBILITY STUDY
+AARPOTECH, 2026-12-23. Researched from the public web; every
+product below is real, shipping or shipped, with sources.
+Question asked by the Captain: "It's already feasible — they
+already got them. They got hovercraft with speakers like that."
+Finding: he is right about the class and the pieces. Here is
+the evidence, road by road, proven separated from marketing.
+
+=================================================================
+ROAD 1 — ROTORS (drone-carried speakers). PROVEN, SHIPPING.
+=================================================================
+DJI SPEAKER FOR MAVIC 3 ENTERPRISE
+  Lift: the carrier's rotors. The speaker itself is a payload.
+  Weight: 85 g. Power: 3 W rated. Throw: 110 dB at 1 m;
+  effective broadcast 100 m at 70 dB. Price: ~$186 (DroneFly
+  listing). Lesson: THREE WATTS is a working voice at 100 m
+  when the driver is efficient and the message is voice.
+  Sources: maverickdrone.com, dronefly.com, dslrpros.com
+  product pages for CP.EN.00000418.01.
+
+CZI MP130 V2 (for DJI Matrice 200 V2 / 300 / 350 / 400)
+  Weight: 550 g. Power: 25 W typical. Throw: 130 dB at 1 m,
+  effective ~500 m, audio past 1 km in open air (maker's
+  figures). Price: $1,295–$2,650 across B&H, Adorama, DSLRPros,
+  Guardian Outfitter listings. Lesson: the top of the class is
+  a 550 g / 25 W box — and it costs enterprise money.
+CZI LP12 (Matrice 30): 270 g, 15 W speaker, 122 dB, effective
+  200 m at 76 dB / 350 m at 69 dB; ~$2,599 with its searchlight.
+CZI MP140: 2.5 kg, 120 W, 140 dB, 1,000 m+ — a command tool,
+  not a radio. Named so the line is visible: past this point
+  it stops being a speaker and starts being a weapon class.
+  Robin's law (v1, unchanged): a voice, never a weapon.
+  Sources: aerosdrone.com, dronefly.com, dslrpros.com,
+  maverickdrone.com product pages.
+
+DJI AVATA 2 (the carrier benchmark, ducted class)
+  377 g all-up, integrated prop ducts/guards, 23 min max
+  flight, 21 min hover (lab), ~15 min in owners' real use;
+  battery 145 g of the 377. Combo price ~$849–$999.
+  Lesson: the ducted, bump-protected carrier Robin's v1
+  specified is a mass product, and its honest endurance —
+  lab number vs. street number — is the shape of every
+  endurance claim in this class. Sources: dji.com specs page;
+  space.com and dronetrader reviews.
+
+DIY CINEWHOOP CLASS (the house-build road)
+  A complete 3" ducted build runs $244–$444 in parts
+  (FPVBuilder's priced lists, Dec 2026): frame $40–$55,
+  FC+ESC stack $51–$88, motors ~$64/set. Lesson: the carrier
+  class is buildable on a bench for hundreds, not thousands.
+  Source: fpvbuilder.io build list; blog.uavmodel.com guide.
+
+PYTHON FLIGHT CONTROL (our code road)
+  Tim Hanewich's Scout and Centauri: complete quadcopter
+  flight controllers written in MicroPython on a $4 Raspberry
+  Pi Pico, PID loop at 250 Hz, open source (Scout MIT;
+  Centauri GPL — studied as proof, not copied: Robin's code
+  is our own, per house doctrine). Lesson: a Python program
+  CAN hold a hover. Robin's program sits one layer up —
+  velocity commands to the carrier's own controller — which
+  is an easier, safer job than raw attitude control.
+  Sources: hackster.io, github.com/TimHanewich/centauri,
+  robotheca.org (Scout, MIT).
+
+=================================================================
+ROAD 2 — MAGNETIC LEVITATION. PROVEN, BUT A DESK TRICK.
+=================================================================
+CRAZYBABY MARS (the flagship of the class)
+  Lift: active magnetic levitation over its base, 20 +/- 2 mm.
+  Craft: 362 g, 1.75" full-range driver; base: 1,534 g with a
+  3.75" 10 W subwoofer. Craft plays ~6 h, base ~8 h. Launch
+  price $249, retail $299–$330; DISCONTINUED (B&H).
+  Lesson: the best levitating speaker ever sold floats TWO
+  CENTIMETERS over a 1.5 kg plugged-in base, and the part that
+  floats carries the quiet half of the sound. The bass never
+  leaves the desk.
+UFO CLASS (LANGTU / KITNEED / generic)
+  5 W, floating part ~280–308 g, base ~860 g, ~18 mm float,
+  1,200 mAh / ~8 h standalone, $71–$195. Lesson: the class
+  converged on 5 W and a light show. It is furniture.
+Verdict: levitation is proven and delightful and goes
+NOWHERE. It cannot carry a speaker to a party, a beach, or a
+person who needs to hear "help is coming." Not Robin's road.
+
+=================================================================
+ROAD 3 — HOVERCRAFT SKIRT. NOT AN AIR ROAD.
+=================================================================
+A hovercraft rides a cushion of air trapped by a skirt, in
+ground effect, inches over a surface. It cannot climb to
+5 ft, cannot hold station in open air (the cushion has no
+grip; wind takes it), and no shipping product carries a
+speaker aloft on a skirt — the "hover speakers" that exist
+are Road 1 and Road 2. As a GROUND carrier (a skirted base
+that glides over a floor or a field with a speaker aboard)
+it is feasible and charming; as Robin's air carrier it is
+not feasible, and the study says so plainly rather than
+dressing it up. The Captain's instinct — "they already got
+them" — is right about the speaker-that-hovers; the hover
+that ships is rotors and magnets, not skirts.
+
+=================================================================
+THE VERDICT THE DESIGN IS BUILT ON
+=================================================================
+Every expensive part of Robin already exists and is proven:
+carriers ($244 DIY to $999 DJI), speakers (3 W at $186 to
+25 W at $2,650), Python control (free, open, flying). What
+does NOT exist on any shelf found: a universal BRACKET, a
+right-sized SPEAKER MODULE, and a HOVER PROGRAM with a
+safety envelope, sold as one licensable add-on that turns a
+drone someone already owns into a hovering radio that comes
+home when it should. That gap is Robin. The bracket is the
+product because the bracket is the gap.
+
+Proven vs. marketing, the short list:
+  PROVEN: 3 W intelligible at 100 m (DJI, measured spec);
+    25 W at 500 m class (CZI, listed spec); 21-min lab hover
+    for a 377 g ducted quad (DJI spec page); Python PID
+    flight (open-source, flying, documented).
+  MARKETING: levitation "flight" (20 mm); endurance headlines
+    (23 lab minutes, ~15 street minutes); 140 dB "speakers"
+    (a weapon class wearing a speaker's name).
+
+
+--------------------------------------------------------------------
+SOURCE NOTE: ROBIN-ENVELOPE.txt
+--------------------------------------------------------------------
+
+ROBIN — THE FLIGHT ENVELOPE SPEC
+AARPOTECH. Hard numbers, set by the Captain, 2026-12-23.
+These are law in the program (robin_hover.py), not settings.
+
+ALTITUDE
+  Nominal hover            5 ft off the ground
+  Operating band           5 to 8 ft — she works inside it
+  Hard ceiling             8 ft — the program will not
+                           command above it, ever
+
+THE PATTERN
+  Shape                    a tight circle, flown slowly
+  Area                     about 2 ft across (1 ft radius)
+  Lap time                 30 seconds, one slow lap
+  Center                   6 ft out from the pod, so the
+                           circle hangs over the party,
+                           not over the dock
+  Music                    PLAYING while she flies the pattern
+
+THE FAILSAFE IS THE DESIGN
+  Low battery (25%)        stop the music, return to the pod,
+                           land on it, charge
+  Critical battery (12%)   return NOW, no detours
+  Lost hold                if she cannot keep her five feet or
+                           her circle (position or altitude
+                           error over 3 ft, sustained 2 s):
+                           return to the pod, land, charge
+  Lost signal from home    return to the pod while she can
+  (over 3 s)               still navigate
+  Lost navigation          descend straight down, slow, where
+                           she is — a landing she chooses.
+                           She never wanders off to fail
+                           somewhere else.
+
+THE CAPTAIN'S REASON, IN HIS WORDS:
+  "That way nothing gets broken."
+
+Safety by envelope — small area, low altitude, auto-land —
+is Robin's headline virtue, not a footnote. Five feet up and
+two feet wide, the worst day she can have is a short fall onto
+grass with guarded props — and her program is built so she
+never even has that day: the moment the envelope can't be
+held, she is already on her way home to the pod.
+
+PROOF: bench simulation, simulation-log.txt in this package —
+takeoff, hold at 5 ft, tight circle (max radius 0.97 ft),
+low-battery return, docked at (0.04, -0.04) ft, charging;
+plus the navigation-loss proof: descended in place, landed,
+disarmed. Labeled simulation, honestly. Not flight.
+
+
+--------------------------------------------------------------------
+SOURCE NOTE: ROBIN-BRACKET.txt
+--------------------------------------------------------------------
+
+ROBIN — THE BRACKET SPEC
+AARPOTECH. The bracket is the product form.
+
+WHAT IT IS
+  A universal add-on bracket that mounts Robin's speaker module
+  to an EXISTING hover platform — ducted quad / cinewhoop class
+  first, other rotor carriers by class. We do not build the
+  craft. The bracket + speaker + hover program is the AARPOTECH
+  piece; the platform is the carrier it rides.
+
+DESIGN RULES
+  1. CENTERED AND LOW. The module hangs under the carrier's
+     center of gravity, as low as the ducts allow, so the
+     carrier's balance is its own balance. A bracket that moves
+     the CG is a bracket that fights the flight controller;
+     Robin never fights the carrier.
+  2. TWO ATTACH ROADS, ONE PATTERN.
+     - Strap road: two silicone-lined straps around the body or
+       battery bay, the universal fit — any smooth-bodied quad.
+     - Quick-mount road: a rail plate that locks to the
+       carrier's accessory shoe / landing-gear rails where the
+       carrier offers one (the DJI/CZI pattern: their speakers
+       thumb-screw to a top port; Robin's rail does the same
+       job from below, where the sound wants to be).
+  3. VIBRATION ISOLATION. Four soft grommets between bracket
+     and module. Fan buzz is the enemy of music; the grommets
+     are the treaty.
+  4. THE FAMILY PLUG. One 6-contact connector: +POWER, GROUND,
+     +DATA, -DATA, ID, SHIELD — keyed, cannot seat backwards.
+     The ID contact is the security (from v1, unchanged): the
+     carrier/dock reads the module's ID before power flows.
+     A stranger module gets no power and no door.
+  5. BREAKAWAY BEFORE BREAKAGE. The strap road is sized to let
+     go before the carrier's body does in a hard arrival — the
+     bracket is the cheapest part in the stack on purpose.
+     That way nothing gets broken — the bracket takes the day.
+
+CLASSES (one pattern, three sizes)
+  S — carriers 200–400 g (3" whoops, Avata class)
+      bracket 25 g class, VOICE module only
+  M — carriers 400 g–1.5 kg (3.5–5" ducted, Mavic class)
+      bracket 40 g class, VOICE or MUSIC module
+  L — carriers 1.5–3.5 kg (enterprise mids, M30 class)
+      bracket 70 g class, MUSIC module
+
+MATERIALS (prototype road)
+  PETG printed body (the free-shelf pattern: duct and bracket
+  files in this class print in PETG on a desktop printer,
+  ~$5 of filament), carbon plate spine on M/L, silicone strap
+  stock, TPU grommets. No exotic materials; a bracket is a
+  honest piece of plastic and strap that does one job well.
+
+WHAT THE BRACKET IS NOT
+  Not a gimbal (the sound does not need aiming at party
+  distance; the module's driver fires down-and-out in a wide
+  cone). Not a power source (she draws the carrier's rail
+  through the plug, governed, under 3% of the pack in VOICE
+  class). Not a flight part (remove her and the carrier is
+  exactly itself again — the add-on promise).
+
+
+--------------------------------------------------------------------
+SOURCE NOTE: ROBIN-BOM.txt
+--------------------------------------------------------------------
+
+ROBIN — PROTOTYPE BILL OF MATERIALS
+AARPOTECH. LOOK-ONLY. House no-purchase line: NOTHING IS
+BOUGHT by this document. Totals are shown first, per house
+law; any purchase waits on the Captain's go-ahead.
+Prices read from public listings, 2026-12-23 (sources named).
+Two prototype roads: (A) Robin as an ADD-ON on a carrier the
+bench already flies or buys complete; (B) Robin on a bench-
+built carrier. Road A is the design's road — the bracket is
+the product — so A is priced first and priced lean.
+
+=================================================================
+ROAD A — ROBIN THE ADD-ON (one unit: bracket + module + pod)
+=================================================================
+THE BRACKET
+  PETG filament, ~200 g of a 1 kg spool      $4–6 of a $18–25 spool
+  Carbon plate offcut, M-class spine         $8–15
+  Silicone strap stock + buckles             $5–9
+  TPU grommet stock / printed                $2–4
+  6-contact keyed connectors (family plug),
+    pack of 10                               $6–10
+  Bracket subtotal                           ~$25–44
+
+THE SPEAKER MODULE (VOICE class, the design point)
+  Full-range driver 2–3", neodymium, 4 ohm,
+    5–10 W class (parts shelves)             $8–20
+  Class-D amp board, 5–15 W mono
+    (PAM8403/PAM8610 class boards)           $4–9
+  Bluetooth audio receiver board (5.0)       $5–10
+  MEMS microphone module (two-way)           $3–7
+  Enclosure: printed PETG + gasket stock     $4–8
+  Module subtotal                            ~$24–54
+
+THE POD (docking station, one)
+  Charge board: 4S smart balance charger
+    module / ISDT-class mini charger         $18–35
+  Pod base: printed + plywood/foam core      $8–15
+  Buffer pack (optional, 4S 5000 mAh LiPo)   $35–55
+  Pod subtotal (no buffer pack)              ~$26–50
+
+THE PROGRAM'S HARDWARE (the brain she thinks with)
+  Companion board on the module: Raspberry
+    Pi Pico 2 W class (MicroPython road)     $6–8
+  Downward ranger (ToF, VL53L1X class)       $6–12
+  Optical-flow sensor (PMW3901 class)        $12–20
+  Brain subtotal                             ~$24–40
+
+ROAD A TOTAL (one Robin add-on + pod,
+  carrier NOT included — she rides yours)    ~$99–188
+
+THE CARRIER, IF THE BENCH BUYS ONE (for reference only)
+  DJI Avata 2 (aircraft in combo)            $849–999
+  — or the DIY road below.
+
+=================================================================
+ROAD B — BENCH-BUILT CARRIER (3" ducted cinewhoop class)
+=================================================================
+Priced from FPVBuilder's Dec 2026 lists (fpvbuilder.io):
+  Ducted frame kit (AxisFlying CineON C30
+    V2 / GEPRC class)                        $40–55
+  FC + ESC AIO stack (iFlight BLITZ Whoop
+    F411 / HGLRC Specter class)              $51–88
+  Motors x4 (1408 class)                     ~$64
+  Props, ducts spares, straps, misc          $20–35
+  4S packs x3 (850 mAh class)                $45–75
+  Radio receiver (ELRS class)                $12–20
+  Carrier subtotal                           ~$232–337
+  (Radio transmitter and charger are bench
+   furniture, one-time, not per-unit:
+   $50–90 + $25–45.)
+
+ROAD A + ROAD B, first flying prototype,
+  all-in, look-only total                    ~$331–525
+
+=================================================================
+WHAT IS NOT IN THIS BOM, ON PURPOSE
+=================================================================
+No finished enterprise speaker (CZI/DJI) is listed as a part:
+Robin exists so a builder does not have to pay $186–$2,650
+for the speaker half. No gimbal (the design does not need
+one). No camera (Robin is a radio, not a camera platform;
+the carrier's own camera, if any, is the carrier's business).
+
+NOTHING BOUGHT. Totals shown. The Captain's word moves money,
+not a document.
+
+
+--------------------------------------------------------------------
+SOURCE NOTE: simulation-log.txt
+--------------------------------------------------------------------
+
+====================================================================
+ROBIN — BENCH SIMULATION. THIS IS A SIMULATION, NOT FLIGHT.
+Scenario: takeoff -> hold at 5 ft -> tight circle, music playing
+-> pack runs low -> return to the pod -> docked and charging.
+====================================================================
+[   0.00s] STATE DOCKED -> TAKEOFF (launch)
+[   5.85s] STATE TAKEOFF -> HOLD (at five feet)
+[  11.95s] STATE HOLD -> CIRCLE (over the circle — start the pattern)
+[  12.00s] MUSIC PLAYING
+[ 103.25s] MUSIC OFF
+[ 103.25s] STATE CIRCLE -> RETURN (low battery 25% — come home)
+[ 110.45s] STATE RETURN -> LANDING (over the pod — coming down)
+[ 120.05s] STATE LANDING -> DOCKED (on the pod — charging)
+--------------------------------------------------------------------
+CHECK reached the circle: PASS — 1826 ticks flown in CIRCLE
+CHECK circle stayed tight: PASS — max radius from circle center 0.97 ft (pattern radius 1.0 ft)
+CHECK never above the band: PASS — max altitude in ops 5.01 ft (band max 8 ft)
+CHECK came home on low battery: PASS — the return was triggered by the battery failsafe
+CHECK docked: PASS — final state DOCKED, on the pod at (0.04, -0.04) ft, battery 16%
+CHECK music played in the pattern: PASS — the radio played while she flew the circle
+--------------------------------------------------------------------
+SIMULATION RESULT: ALL CHECKS PASS
+(Simulation only. It proves the program's decisions, not a real flight.)
+
+ADDITIONAL FAILSAFE PROOF (same bench, same program):
+NAV-LOSS TEST: navigation source killed at t=20s mid-pattern ->
+final state DOWN, landed, disarmed, descended in place at
+(7.03, -0.44) ft — over her circle, not wandering. PASS.
+She did not fly off to fail elsewhere. A chosen landing.

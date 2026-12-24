@@ -1,0 +1,47 @@
+SAMPLE - minted by the INVITE window as a demonstration. Not sent anywhere.
+============================================================
+AARPO INJECTION FUND - INVITATION COOKIE
+From AARPOTECH. This cookie is an invitation, and only an invitation.
+------------------------------------------------------------
+WHAT IS BEING OFFERED
+The AARPO Injection Fund is a small program that mines Monero on a
+computer's CPU and converts what it earns to Bitcoin, paid to the
+fund owner's Cash App (or PayPal). One home machine earns cents a
+day. At Michigan power rates she can run at a small loss on
+electricity alone. That is the whole deal, stated before anything
+else: real, and small.
+
+WHAT RUNNING HER DOES
+- She uses your CPU to mine Monero through the MoneroOcean pool.
+- She costs electricity - roughly $0.48/day for a desktop adding
+  ~90 W at ~22 cents/kWh (estimate, Michigan, Dec 2026).
+- She shows her real numbers on her own panel. Nothing is faked.
+- You can stop her at any time, completely, by closing her.
+  Nothing of hers stays running behind your back.
+
+THE TERM OF THIS INVITATION
+A machine that joins this fund mines into: its OWN owner's wallet -
+with the fund's 1% cut (1 minute in 100) to the AARPO Injection
+Fund, printed in full below.
+
+THE SPLIT, IN PLAIN WORDS
+Of every 100 minutes your machine mines:
+- 99 minutes mine to your own wallet.
+- 1 minute mines to the AARPO Injection Fund - the fund's 1% cut.
+- The engine's makers (XMRig, free software) take their own
+  built-in 1% of mining time, on all minutes.
+Of everything your machine earns: about 98% is yours, about 1%
+goes to the fund, about 1% goes to the engine's makers.
+Total taken: about 2%. Every slice is named here.
+Nothing stacks silently.
+
+HOW A MACHINE JOINS
+By its owner's own hand, and no other way. The owner fetches the
+micro-install from the house - the private GitHub repo
+aarpotech1/aarpo-injection-fund - installs her knowingly, and
+generates their own wallet on their own machine at first run.
+This cookie does not install anything. It does not open anything.
+It does not send anything back. It knocks. Walking through the
+door is your act, on your machine, or it does not happen.
+
+- AARPOTECH
